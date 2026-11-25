@@ -90,7 +90,7 @@ describe('Explanation', () => {
       value: 15,
       unit: 'hour',
       kind: 'calculated' as const,
-      source: 'khidki' as const,
+      source: 'product' as const,
     },
   ];
 

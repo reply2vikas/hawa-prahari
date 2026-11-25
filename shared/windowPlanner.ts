@@ -49,7 +49,7 @@ export interface WindowPlan {
   worst: ScenarioResult;
 }
 
-/** Hours Khidki considers for airing: daytime and evening, when someone can open a window. */
+/** Hours Hawa Prahari considers for airing: daytime and evening, when someone can open a window. */
 export const AIRING_HOURS: readonly number[] = Array.from({ length: 15 }, (_, i) => i + 7);
 
 function hourInputs(input: WindowPlanInput, openHour: number | null): HourInput[] {

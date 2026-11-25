@@ -1,4 +1,4 @@
-# How Khidki uses Gemini
+# How Hawa Prahari uses Gemini
 
 Gemini does two jobs: **reading** a family's routine and **wording** the advice. It never computes or invents a number.
 

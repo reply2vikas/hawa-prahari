@@ -29,7 +29,7 @@ export interface ConcentrationSeries {
   indoor: readonly number[];
 }
 
-/** Earliest and latest start hours Khidki suggests for outdoor activities. */
+/** Earliest and latest start hours Hawa Prahari suggests for outdoor activities. */
 const DAYLIGHT: { first: number; last: number } = { first: 6, last: 20 };
 const MIN_SAVING_FRACTION = 0.1;
 

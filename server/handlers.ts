@@ -55,7 +55,7 @@ export function handleAir(request: Request, deps: Deps): Promise<Response> {
     limit(deps.dataLimiter, request);
     const { lat, lon } = query(request, CoordQuery, 'Send lat and lon.');
     if (!inIndia({ latitude: lat, longitude: lon }))
-      throw new HttpError(400, 'Khidki covers locations in India.');
+      throw new HttpError(400, 'Hawa Prahari covers locations in India.');
     return json(200, await getAir(deps, { latitude: lat, longitude: lon }), 300);
   });
 }

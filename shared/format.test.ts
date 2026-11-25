@@ -3,7 +3,7 @@ import { checkNumberRule, formatFact, placeholders, renderWithFacts } from './fo
 import type { Fact } from './types.js';
 
 const facts: Fact[] = [
-  { id: 'a', label: 'A', value: 15, unit: 'hour', kind: 'calculated', source: 'khidki' },
+  { id: 'a', label: 'A', value: 15, unit: 'hour', kind: 'calculated', source: 'product' },
   { id: 'b', label: 'B', value: 1234.4, unit: 'µg', kind: 'calculated', source: 'epaEfh' },
   { id: 'c', label: 'C', value: 12.345, unit: 'kg CO2', kind: 'calculated', source: 'teri' },
   { id: 'd', label: 'D', value: 3, unit: 'hours', kind: 'model', source: 'persily' },

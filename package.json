@@ -1,8 +1,8 @@
 {
-  "name": "khidki",
+  "name": "ai-hawa-prahari",
   "version": "0.1.0",
   "private": true,
-  "description": "Khidki: a household air planner for winter smog in Indian cities. Live air data, code-computed exposure and indoor-air scenarios, Gemini explanations.",
+  "description": "AI Hawa Prahari: a household air planner for winter smog in Indian cities. Live air data, code-computed exposure and indoor-air scenarios, Gemini explanations.",
   "type": "module",
   "engines": {
     "node": ">=20"

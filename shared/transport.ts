@@ -1,4 +1,4 @@
-/** Travel modes Khidki compares. */
+/** Travel modes Hawa Prahari compares. */
 export const MODES = {
   car: { label: 'Private car', gPerPkm: 87.73, active: false },
   cab: { label: 'Cab / taxi', gPerPkm: 98.58, active: false },

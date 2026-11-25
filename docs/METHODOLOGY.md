@@ -1,6 +1,6 @@
 # Methodology: formulas, constants and sources
 
-Every number Khidki shows is computed by the pure TypeScript modules in [`shared/`](../shared). Each constant names its source in code ([`shared/sources.ts`](../shared/sources.ts)) and here. Values are labelled in the UI as **measured**, **model estimate**, **calculated** or **assumption**.
+Every number Hawa Prahari shows is computed by the pure TypeScript modules in [`shared/`](../shared). Each constant names its source in code ([`shared/sources.ts`](../shared/sources.ts)) and here. Values are labelled in the UI as **measured**, **model estimate**, **calculated** or **assumption**.
 
 ## 1. Live data
 
@@ -18,7 +18,7 @@ Sub-index by linear interpolation inside the CPCB concentration band ([`shared/n
 
 I = I_lo + (C − B_lo) / (B_hi − B_lo) × (I_hi − I_lo)
 
-Band upper limits (µg/m³; CO in mg/m³): PM2.5 30/60/90/120/250, PM10 50/100/250/350/430, NO2 40/80/180/280/400, O3 50/100/168/208/748, SO2 40/80/380/800/1600, CO 1/2/10/17/34. The overall value is the highest sub-index and requires PM2.5 or PM10. CPCB publishes no upper concentration for "Severe", so Khidki interpolates that band up to twice its threshold and caps the index at 500.
+Band upper limits (µg/m³; CO in mg/m³): PM2.5 30/60/90/120/250, PM10 50/100/250/350/430, NO2 40/80/180/280/400, O3 50/100/168/208/748, SO2 40/80/380/800/1600, CO 1/2/10/17/34. The overall value is the highest sub-index and requires PM2.5 or PM10. CPCB publishes no upper concentration for "Severe", so Hawa Prahari interpolates that band up to twice its threshold and caps the index at 500.
 
 **Why "indicative":** CPCB's official AQI uses 24-hour averages (8-hour for CO and O3) and at least three pollutants. Live readings do not meet that, so the UI never calls the number official.
 
@@ -67,6 +67,6 @@ CO2 per month = one-way km × 2 × days per week × 52/12 × factor (g/passenger
 
 Factors from **TERI (2023), per-passenger emissions by mode in Delhi**: car 87.73, cab 98.58, auto-rickshaw 64.10, two-wheeler 41.29 (occupancy 1), bus 29.48, metro 29.29 (TERI's upper bound); walking and cycling 0. They are Delhi values used as estimates elsewhere. CO2 savings are shown separately from exposure: avoided CO2 is not avoided local PM2.5.
 
-## 7. Precaution levels (Khidki's own rule)
+## 7. Precaution levels (Hawa Prahari's own rule)
 
 On the indicative index: Minor ≥ 101, Moderate ≥ 201, Severe ≥ 401. If the household has a child under 12 or a member aged 60+, the levels start at 51, 101 and 301. These are product rules for advice, not CPCB categories or medical thresholds ([`shared/precaution.ts`](../shared/precaution.ts)).

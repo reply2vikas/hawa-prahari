@@ -3,7 +3,7 @@ import type { Member } from './types.js';
 export type PrecautionLevel = 'none' | 'minor' | 'moderate' | 'severe';
 
 /**
- * Khidki's own precaution levels on the indicative index. They are a product rule, not CPCB
+ * Hawa Prahari's own precaution levels on the indicative index. They are a product rule, not CPCB
  * categories or medical thresholds. Households with a child under 12 or a member aged 60+ move
  * up one step sooner.
  */

@@ -99,10 +99,10 @@ export function WindowPlanner({ household, outdoor, plan, dispatch }: Props) {
   const best = plan.best;
   return (
     <section aria-labelledby="window-heading" className="card">
-      <h2 id="window-heading">5. Khidki: when to open the window</h2>
+      <h2 id="window-heading">5. Khidki planner: when to open the window</h2>
       <p>
-        Shut windows keep smog out, but the air goes stale as people breathe. Khidki models both for
-        your home and picks one hour to air it.
+        Shut windows keep smog out, but the air goes stale as people breathe. Hawa Prahari models
+        both for your home and picks one hour to air it.
       </p>
       <RoomControls household={household} dispatch={dispatch} />
       <div className="result" aria-live="polite">

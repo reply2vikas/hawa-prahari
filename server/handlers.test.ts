@@ -39,7 +39,7 @@ function deps(generate: Generate | null = null, limit = 100): Deps {
   };
 }
 
-const ORIGIN = 'https://khidki.example';
+const ORIGIN = 'https://hawa-prahari.example';
 const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
   new Request(`${ORIGIN}${path}`, {
     method: 'POST',

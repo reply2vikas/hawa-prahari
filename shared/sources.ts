@@ -43,7 +43,11 @@ export const SOURCES = {
     title: 'Open-Meteo Air Quality API (CAMS model forecast)',
     url: 'https://open-meteo.com/en/docs/air-quality-api',
   },
-  khidki: { id: 'khidki', title: 'Khidki product rule (not an official standard)', url: '' },
+  product: {
+    id: 'product',
+    title: 'Hawa Prahari product rule (not an official standard)',
+    url: '',
+  },
 } as const;
 
 export type SourceId = keyof typeof SOURCES;

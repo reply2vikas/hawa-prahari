@@ -32,7 +32,7 @@ export interface SubIndex {
 
 /**
  * CPCB sub-index by linear interpolation inside the concentration band.
- * The Severe band has no published upper concentration, so Khidki interpolates it up to
+ * The Severe band has no published upper concentration, so Hawa Prahari interpolates it up to
  * twice the Severe threshold and caps the index at 500 (documented in METHODOLOGY.md).
  */
 export function subIndex(pollutant: Pollutant, concentration: number): SubIndex {

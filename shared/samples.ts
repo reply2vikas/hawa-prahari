@@ -39,7 +39,7 @@ function activities(rows: readonly ActivityRow[]): Activity[] {
   }));
 }
 
-/** Four ready-made households so an evaluator can try Khidki in two minutes. Air data stays live. */
+/** Four ready-made households so an evaluator can try Hawa Prahari in two minutes. Air data stays live. */
 export const SAMPLES: readonly SampleHousehold[] = [
   {
     id: 'delhi-family',

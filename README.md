@@ -1,14 +1,14 @@
-# Khidki (खिड़की): a winter-smog planner for Indian families
+# AI Hawa Prahari (हवा प्रहरी): a winter-smog planner for Indian families
 
-[![CI](https://github.com/reply2vikas/khidki/actions/workflows/ci.yml/badge.svg)](https://github.com/reply2vikas/khidki/actions/workflows/ci.yml)
+[![CI](https://github.com/reply2vikas/ai-hawa-prahari/actions/workflows/ci.yml/badge.svg)](https://github.com/reply2vikas/ai-hawa-prahari/actions/workflows/ci.yml)
 
 **Live app:** _add the Vercel URL here_ · **Demo video:** _add link_ · PromptWars Virtual, Challenge 6: Urban Air Quality Assistant
 
-Khidki ("window") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** It uses live air data for any place in India, computes every number in code, and uses Gemini to read your routine and explain the plan in English or Hindi.
+AI Hawa Prahari ("air guardian") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** Its signature feature, the **Khidki** ("window") planner, weighs smog coming in against stale air building up and picks the best hour to air your home. It uses live air data for any place in India, computes every number in code, and uses Gemini to read your routine and explain the plan in English or Hindi.
 
 ## Who it is for, and the problem it solves
 
-| Question (from the brief)                           | How Khidki answers it                                                                                                                                                           | Code                                                                                                   |
+| Question (from the brief)                           | How Hawa Prahari answers it                                                                                                                                                     | Code                                                                                                   |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | **Low-emission daily routines** for families        | Per-person day plan (morning, afternoon, evening) with PM2.5 breathed in for each activity and a cleaner hour for flexible ones                                                 | [`shared/dayPlan.ts`](shared/dayPlan.ts)                                                               |
 | **Indoor air quality hacks**                        | Indoor model of PM2.5 and CO2 for your home; picks the best hour to air it, the worst hour to avoid, and the effect of a purifier and of skipping incense, coils or open frying | [`shared/indoor.ts`](shared/indoor.ts), [`shared/windowPlanner.ts`](shared/windowPlanner.ts)           |
@@ -21,7 +21,7 @@ Khidki ("window") answers one household question on a smoggy day: **when should 
 1. Open the app. The **Delhi family** sample (parent, child of 6, grandparent) loads with live air for New Delhi.
 2. Read **What to do today, and why**. Press **Explain with Gemini**, then **हिंदी में समझाएँ**.
 3. In **Your household**, press **Use the example** and **Read with Gemini**. Check the draft, then **Apply**.
-4. In **Khidki: when to open the window**, switch on _Mosquito coil at 21:00_ or set a purifier CADR of 300 and tick _Run the purifier while windows are shut_; the best hour and the charts update.
+4. In **Khidki planner: when to open the window**, switch on _Mosquito coil at 21:00_ or set a purifier CADR of 300 and tick _Run the purifier while windows are shut_; the best hour and the charts update.
 5. Pick **Mumbai commuter**, **Lucknow senior couple** or **Bengaluru student**: same app, different city, different advice.
 6. Open **How this advice was made** for sources, assumptions and the AI activity log.
 
@@ -80,7 +80,7 @@ Without `OPENAQ_API_KEY` the app uses the labelled CAMS model estimate for "now"
 ## Limitations
 
 - The index is **indicative**: CPCB's official AQI needs 24-hour (8-hour for CO and O3) averages and at least three pollutants.
-- The CAMS forecast is about 45 km and 3-hourly at source, so Khidki recommends whole hours, never minutes.
+- The CAMS forecast is about 45 km and 3-hourly at source, so Hawa Prahari recommends whole hours, never minutes.
 - Indoor PM2.5 and CO2 are a single-room model with stated assumptions, not sensor readings.
 - Commute factors come from a Delhi study (TERI 2023) and are used as estimates elsewhere.
 - Not medical advice.

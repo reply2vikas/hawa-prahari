@@ -130,7 +130,7 @@ export function App({ now = Date.now }: { now?: () => number }) {
       </a>
       <header className="site">
         <h1>
-          Khidki <span lang="hi">खिड़की</span>
+          AI Hawa Prahari <span lang="hi">हवा प्रहरी</span>
         </h1>
         <p>
           Your family&apos;s winter-smog planner: when to go out, when to open the window, and what

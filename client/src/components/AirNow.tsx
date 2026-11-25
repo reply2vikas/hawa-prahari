@@ -69,7 +69,8 @@ export function AirNow({ place, data, analysis, planDate }: Props) {
           <h3>{PRECAUTION_LABEL[analysis.precaution]}</h3>
           <p>{PRECAUTION_ADVICE[analysis.precaution]}</p>
           <p className="muted small">
-            Khidki&apos;s own levels; stricter when a child under 12 or someone 60+ is at home.
+            Hawa Prahari&apos;s own levels; stricter when a child under 12 or someone 60+ is at
+            home.
           </p>
         </div>
       )}

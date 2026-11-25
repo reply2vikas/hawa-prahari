@@ -49,7 +49,7 @@ export const ROOM_ASSUMPTIONS: readonly Assumption[] = [
     unit: '/h',
     source: 'persily',
   },
-  { id: 'aerOpen', label: 'Air exchange, window open', value: 3, unit: '/h', source: 'khidki' },
+  { id: 'aerOpen', label: 'Air exchange, window open', value: 3, unit: '/h', source: 'product' },
   {
     id: 'penetration',
     label: 'Outdoor PM2.5 getting inside',

@@ -46,7 +46,7 @@ export function Governance({ data, facts, audit }: Props) {
           device. Your household stays in this browser tab; nothing is stored on a server.
         </li>
         <li>
-          <strong>Not medical advice.</strong> Khidki does not diagnose. If anyone has trouble
+          <strong>Not medical advice.</strong> Hawa Prahari does not diagnose. If anyone has trouble
           breathing, chest pain or a worsening cough, contact a doctor.
         </li>
       </ul>

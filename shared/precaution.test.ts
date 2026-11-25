@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { householdPrecaution, isSensitive, precautionLevel } from './precaution.js';
 
-describe('precaution levels (Khidki product rule)', () => {
+describe('precaution levels (Hawa Prahari product rule)', () => {
   it.each([
     [50, false, 'none'],
     [101, false, 'minor'],
