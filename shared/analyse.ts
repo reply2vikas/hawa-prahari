@@ -1,11 +1,11 @@
-import { buildDayPlan, type MemberPlan } from './dayPlan';
-import type { RoomAssumptions } from './indoor';
-import { indicativeIndex, type IndicativeIndex } from './naqi';
-import { householdPrecaution, type PrecautionLevel } from './precaution';
-import { buildRecommendations, type Recommendation } from './recommendations';
-import { compareModes, type Commute, type SwapResult } from './transport';
-import type { Activity, Fact, Member, Pollutant } from './types';
-import { planWindows, type SourceEvent, type WindowPlan } from './windowPlanner';
+import { buildDayPlan, type MemberPlan } from './dayPlan.js';
+import type { RoomAssumptions } from './indoor.js';
+import { indicativeIndex, type IndicativeIndex } from './naqi.js';
+import { householdPrecaution, type PrecautionLevel } from './precaution.js';
+import { buildRecommendations, type Recommendation } from './recommendations.js';
+import { compareModes, type Commute, type SwapResult } from './transport.js';
+import type { Activity, Fact, Member, Pollutant } from './types.js';
+import { planWindows, type SourceEvent, type WindowPlan } from './windowPlanner.js';
 
 export interface Household {
   members: Member[];

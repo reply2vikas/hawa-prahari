@@ -41,14 +41,20 @@ export interface HourState {
 export const OUTDOOR_CO2_PPM = 420;
 
 /** Exact one-step solution of dC/dt = u − λC over `hours`. */
-export function relax(current: number, u: number, lambda: number, hours: number): number {
+/** Source term u and removal rate λ of dC/dt = u − λC. */
+export interface Rates {
+  u: number;
+  lambda: number;
+}
+
+export function relax(current: number, { u, lambda }: Rates, hours: number): number {
   if (lambda <= 0) return current + u * hours;
   const decay = Math.exp(-lambda * hours);
   return current * decay + (u / lambda) * (1 - decay);
 }
 
 /** Average of C over the step, used for exposure during the hour. */
-export function relaxMean(current: number, u: number, lambda: number, hours: number): number {
+export function relaxMean(current: number, { u, lambda }: Rates, hours: number): number {
   if (lambda <= 0) return current + (u * hours) / 2;
   const steady = u / lambda;
   const decayIntegral = (1 - Math.exp(-lambda * hours)) / (lambda * hours);
@@ -68,11 +74,13 @@ export function stepHour(
   const pmLambda = aer + room.depositionPerH + cadr / volume;
   const co2GenM3h = input.occupants * input.co2PerPersonLs * 3.6;
   const co2U = aer * OUTDOOR_CO2_PPM + (co2GenM3h * 1e6) / volume;
+  const pm = { u: pmU, lambda: pmLambda };
+  const co2 = { u: co2U, lambda: aer };
   return {
-    end: { pm25: relax(state.pm25, pmU, pmLambda, 1), co2: relax(state.co2, co2U, aer, 1) },
+    end: { pm25: relax(state.pm25, pm, 1), co2: relax(state.co2, co2, 1) },
     mean: {
-      pm25: relaxMean(state.pm25, pmU, pmLambda, 1),
-      co2: relaxMean(state.co2, co2U, aer, 1),
+      pm25: relaxMean(state.pm25, pm, 1),
+      co2: relaxMean(state.co2, co2, 1),
     },
   };
 }

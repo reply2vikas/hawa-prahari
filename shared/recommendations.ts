@@ -1,9 +1,9 @@
-import type { MemberPlan } from './dayPlan';
-import type { PrecautionLevel } from './precaution';
-import type { SwapResult } from './transport';
-import { MODES } from './transport';
-import type { Fact, Persona } from './types';
-import type { WindowPlan } from './windowPlanner';
+import type { MemberPlan } from './dayPlan.js';
+import type { PrecautionLevel } from './precaution.js';
+import type { SwapResult } from './transport.js';
+import { MODES } from './transport.js';
+import type { Fact, Persona } from './types.js';
+import type { WindowPlan } from './windowPlanner.js';
 
 export type Area = 'routine' | 'indoor' | 'alternative';
 
@@ -61,9 +61,8 @@ function routineRecs(plans: readonly MemberPlan[]): { recs: Recommendation[]; fa
   return { recs, facts };
 }
 
-function indoorRecs(input: RecommendationInput): { recs: Recommendation[]; facts: Fact[] } {
-  const { window, windowWithoutSources } = input;
-  const facts: Fact[] = [
+function indoorFacts(window: WindowPlan): Fact[] {
+  return [
     fact({
       id: 'window.bestHour',
       label: 'Best hour to air the room',
@@ -105,6 +104,11 @@ function indoorRecs(input: RecommendationInput): { recs: Recommendation[]; facts
       source: 'persily',
     }),
   ];
+}
+
+function indoorRecs(input: RecommendationInput): { recs: Recommendation[]; facts: Fact[] } {
+  const { window, windowWithoutSources } = input;
+  const facts = indoorFacts(window);
   const recs: Recommendation[] = [
     {
       id: 'indoor.window',

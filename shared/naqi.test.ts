@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { indicativeIndex, subIndex } from './naqi';
+import { indicativeIndex, subIndex } from './naqi.js';
 
 describe('subIndex', () => {
   it.each([

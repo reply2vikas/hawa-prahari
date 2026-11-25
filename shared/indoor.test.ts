@@ -1,7 +1,14 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ROOM } from './assumptions';
-import { OUTDOOR_CO2_PPM, relax, relaxMean, simulateDay, stepHour, type HourInput } from './indoor';
+import { DEFAULT_ROOM } from './assumptions.js';
+import {
+  OUTDOOR_CO2_PPM,
+  relax,
+  relaxMean,
+  simulateDay,
+  stepHour,
+  type HourInput,
+} from './indoor.js';
 
 const quietHour: HourInput = {
   outdoorPm25: 200,
@@ -14,12 +21,12 @@ const quietHour: HourInput = {
 
 describe('relax', () => {
   it('approaches the steady state u/λ', () => {
-    expect(relax(0, 10, 2, 50)).toBeCloseTo(5);
+    expect(relax(0, { u: 10, lambda: 2 }, 50)).toBeCloseTo(5);
   });
 
   it('grows linearly when nothing removes the pollutant (λ = 0)', () => {
-    expect(relax(3, 4, 0, 2)).toBe(11);
-    expect(relaxMean(3, 4, 0, 2)).toBe(7);
+    expect(relax(3, { u: 4, lambda: 0 }, 2)).toBe(11);
+    expect(relaxMean(3, { u: 4, lambda: 0 }, 2)).toBe(7);
   });
 
   it('mean over the step lies between start and end (property)', () => {
@@ -29,8 +36,8 @@ describe('relax', () => {
         fc.double({ min: 0, max: 5000, noNaN: true }),
         fc.double({ min: 0.01, max: 20, noNaN: true }),
         (c0, u, lambda) => {
-          const end = relax(c0, u, lambda, 1);
-          const m = relaxMean(c0, u, lambda, 1);
+          const end = relax(c0, { u, lambda }, 1);
+          const m = relaxMean(c0, { u, lambda }, 1);
           expect(m).toBeGreaterThanOrEqual(Math.min(c0, end) - 1e-9);
           expect(m).toBeLessThanOrEqual(Math.max(c0, end) + 1e-9);
         },

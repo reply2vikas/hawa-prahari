@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { checkNumberRule, formatFact, placeholders, renderWithFacts } from './format';
-import type { Fact } from './types';
+import { checkNumberRule, formatFact, placeholders, renderWithFacts } from './format.js';
+import type { Fact } from './types.js';
 
 const facts: Fact[] = [
   { id: 'a', label: 'A', value: 15, unit: 'hour', kind: 'calculated', source: 'khidki' },

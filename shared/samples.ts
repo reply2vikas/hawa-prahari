@@ -1,6 +1,6 @@
-import { DEFAULT_ROOM } from './assumptions';
-import type { Household } from './analyse';
-import type { Activity } from './types';
+import { DEFAULT_ROOM } from './assumptions.js';
+import type { Household } from './analyse.js';
+import type { Activity } from './types.js';
 
 export interface Place {
   name: string;

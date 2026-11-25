@@ -1,4 +1,4 @@
-import type { Pollutant } from './types';
+import type { Pollutant } from './types.js';
 
 /** CPCB category names, in order of increasing severity. */
 export const NAQI_CATEGORIES = [
@@ -36,17 +36,22 @@ export interface SubIndex {
  * twice the Severe threshold and caps the index at 500 (documented in METHODOLOGY.md).
  */
 export function subIndex(pollutant: Pollutant, concentration: number): SubIndex {
-  const uppers = BAND_UPPER[pollutant];
   const c = Math.max(0, concentration);
+  const b = bandOf(BAND_UPPER[pollutant], c);
+  const fraction = b.highC === b.lowC ? 1 : (c - b.lowC) / (b.highC - b.lowC);
+  const index = Math.min(MAX_INDEX, Math.round(b.lowI + fraction * (b.highI - b.lowI)));
+  return { pollutant, index, category: NAQI_CATEGORIES[b.band] ?? 'Severe' };
+}
+
+/** Concentration and index range of the band containing c. Severe extends to twice its threshold. */
+function bandOf(uppers: readonly number[], c: number) {
   let band = uppers.findIndex((upper) => c <= upper);
   if (band === -1) band = uppers.length;
   const lowC = band === 0 ? 0 : (uppers[band - 1] ?? 0);
-  const highC = band < uppers.length ? (uppers[band] ?? lowC) : lowC * 2;
+  const highC = uppers[band] ?? lowC * 2;
   const lowI = band === 0 ? 0 : (INDEX_UPPER[band - 1] ?? 0) + 1;
-  const highI = band < INDEX_UPPER.length ? (INDEX_UPPER[band] ?? MAX_INDEX) : MAX_INDEX;
-  const fraction = highC === lowC ? 1 : (c - lowC) / (highC - lowC);
-  const index = Math.min(MAX_INDEX, Math.round(lowI + fraction * (highI - lowI)));
-  return { pollutant, index, category: NAQI_CATEGORIES[band] ?? 'Severe' };
+  const highI = INDEX_UPPER[band] ?? MAX_INDEX;
+  return { band, lowC, highC, lowI, highI };
 }
 
 export interface IndicativeIndex {

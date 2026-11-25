@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareModes, monthlyCo2Kg, monthlyKm } from './transport';
+import { compareModes, monthlyCo2Kg, monthlyKm } from './transport.js';
 
 describe('transport', () => {
   it('counts round trips over an average month', () => {

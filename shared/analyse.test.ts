@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { analyse } from './analyse';
-import { checkNumberRule } from './format';
-import { SAMPLES } from './samples';
+import { analyse } from './analyse.js';
+import { checkNumberRule } from './format.js';
+import { SAMPLES } from './samples.js';
 
 const pm25Day = Array.from({ length: 24 }, (_, h) => (h >= 13 && h <= 16 ? 90 : 260));
 

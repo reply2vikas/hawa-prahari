@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import { inhalationRate, inhaledMassOverHours, inhaledMassUg } from './exposure';
+import { inhalationRate, inhaledMassOverHours, inhaledMassUg } from './exposure.js';
 
 describe('inhalationRate (EPA EFH Table 6-2)', () => {
   it.each([

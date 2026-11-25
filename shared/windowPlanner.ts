@@ -5,7 +5,7 @@ import {
   INDOOR_SOURCES,
   SLEEP_HOURS,
   type IndoorSourceId,
-} from './assumptions';
+} from './assumptions.js';
 import {
   OUTDOOR_CO2_PPM,
   simulateDay,
@@ -13,7 +13,7 @@ import {
   type HourInput,
   type HourState,
   type RoomAssumptions,
-} from './indoor';
+} from './indoor.js';
 
 export interface SourceEvent {
   source: IndoorSourceId;

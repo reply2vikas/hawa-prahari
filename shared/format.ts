@@ -1,4 +1,4 @@
-import type { Fact } from './types';
+import type { Fact } from './types.js';
 
 /** Format a fact value for display. Hours render as 24-hour clock times. */
 export function formatFact(fact: Pick<Fact, 'value' | 'unit'>): string {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { householdPrecaution, isSensitive, precautionLevel } from './precaution';
+import { householdPrecaution, isSensitive, precautionLevel } from './precaution.js';
 
 describe('precaution levels (Khidki product rule)', () => {
   it.each([

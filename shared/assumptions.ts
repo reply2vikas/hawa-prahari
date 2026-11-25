@@ -1,5 +1,5 @@
-import type { RoomAssumptions } from './indoor';
-import type { SourceId } from './sources';
+import type { RoomAssumptions } from './indoor.js';
+import type { SourceId } from './sources.js';
 
 export interface Assumption {
   id: string;

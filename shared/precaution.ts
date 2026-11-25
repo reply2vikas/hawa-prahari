@@ -1,4 +1,4 @@
-import type { Member } from './types';
+import type { Member } from './types.js';
 
 export type PrecautionLevel = 'none' | 'minor' | 'moderate' | 'severe';
 

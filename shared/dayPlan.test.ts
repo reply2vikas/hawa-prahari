@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDayPlan, dayPart } from './dayPlan';
-import type { Activity, Member } from './types';
+import { buildDayPlan, dayPart } from './dayPlan.js';
+import type { Activity, Member } from './types.js';
 
 const child: Member = { id: 'c', name: 'Kabir', age: 6, persona: 'child' };
 const adult: Member = { id: 'p', name: 'Asha', age: 36, persona: 'parent' };

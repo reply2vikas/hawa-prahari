@@ -1,4 +1,4 @@
-import type { SourceId } from './sources';
+import type { SourceId } from './sources.js';
 
 export type Pollutant = 'pm25' | 'pm10' | 'no2' | 'o3' | 'so2' | 'co';
 

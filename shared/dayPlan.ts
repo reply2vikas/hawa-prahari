@@ -1,5 +1,5 @@
-import { inhalationRate, inhaledMassOverHours } from './exposure';
-import type { Activity, Member } from './types';
+import { inhalationRate, inhaledMassOverHours } from './exposure.js';
+import type { Activity, Member } from './types.js';
 
 export type DayPart = 'morning' | 'afternoon' | 'evening';
 
@@ -30,7 +30,7 @@ export interface ConcentrationSeries {
 }
 
 /** Earliest and latest start hours Khidki suggests for outdoor activities. */
-const DAYLIGHT = { first: 6, last: 20 } as const;
+const DAYLIGHT: { first: number; last: number } = { first: 6, last: 20 };
 const MIN_SAVING_FRACTION = 0.1;
 
 function seriesFor(activity: Activity, series: ConcentrationSeries): readonly number[] {

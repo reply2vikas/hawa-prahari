@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_ROOM } from './assumptions';
-import { AIRING_HOURS, planWindows, runScenario, type WindowPlanInput } from './windowPlanner';
+import { DEFAULT_ROOM } from './assumptions.js';
+import { AIRING_HOURS, planWindows, runScenario, type WindowPlanInput } from './windowPlanner.js';
 
 /** Smoggy night and morning, cleaner mid-afternoon (hour 15 is cleanest). */
 const smoggyDay = Array.from({ length: 24 }, (_, h) =>

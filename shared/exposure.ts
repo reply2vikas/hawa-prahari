@@ -1,4 +1,4 @@
-import type { Intensity } from './types';
+import type { Intensity } from './types.js';
 
 /**
  * US EPA Exposure Factors Handbook (2011), Table 6-2: mean short-term inhalation rates,
