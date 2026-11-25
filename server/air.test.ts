@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createAirCache, getAir, type AirDeps } from './air';
 import { normalise } from './openaq';
-import { fakeFetch, NOW, openaqLatest, openaqLocations, openMeteoBody } from './testFixtures';
+import {
+  fakeFetch,
+  NOW,
+  openaqLatest,
+  openaqLocations,
+  openMeteoBody,
+} from '../shared/testFixtures';
 
 const routes = {
   'air-quality-api.open-meteo.com': openMeteoBody,

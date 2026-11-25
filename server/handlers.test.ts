@@ -17,7 +17,7 @@ import {
   openaqLatest,
   openaqLocations,
   openMeteoBody,
-} from './testFixtures';
+} from '../shared/testFixtures';
 
 const routes = {
   'air-quality-api.open-meteo.com': openMeteoBody,

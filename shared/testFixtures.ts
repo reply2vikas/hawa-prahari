@@ -1,5 +1,4 @@
 /** Recorded-shape upstream responses for tests. Never used by the running app. */
-import type { FetchFn } from './upstream.js';
 
 export const NOW = Date.parse('2026-11-25T06:30:00Z'); // 12:00 IST
 
@@ -78,7 +77,10 @@ export const geocodeBody = {
 };
 
 /** Route fake fetch by URL substring. */
-export function fakeFetch(routes: Record<string, unknown>, calls: string[] = []): FetchFn {
+export function fakeFetch(
+  routes: Record<string, unknown>,
+  calls: string[] = [],
+): (input: string, init?: RequestInit) => Promise<Response> {
   return (input) => {
     calls.push(input);
     const match = Object.entries(routes).find(([part]) => input.includes(part));

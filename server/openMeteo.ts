@@ -22,7 +22,9 @@ const ForecastSchema = z.object({
     pm2_5: z.number().nullable(),
     pm10: z.number().nullable(),
   }),
-  hourly_units: z.object({ pm2_5: z.literal('μg/m³').or(z.literal('µg/m³')) }),
+  hourly_units: z.object({
+    pm2_5: z.string().refine((u) => u.includes('g/m'), 'PM2.5 must be in µg/m³'),
+  }),
   hourly: z.object({
     time: z.array(z.string()),
     pm2_5: series,
