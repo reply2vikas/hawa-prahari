@@ -2,91 +2,85 @@
 
 [![CI](https://github.com/reply2vikas/ai-hawa-prahari/actions/workflows/ci.yml/badge.svg)](https://github.com/reply2vikas/ai-hawa-prahari/actions/workflows/ci.yml)
 
-**Live app:** _add the Vercel URL here_ · **Demo video:** _add link_ · PromptWars Virtual, Challenge 6: Urban Air Quality Assistant
+**Live app:** _add the Vercel URL here_ · **Demo video:** _add link_ · PromptWars Virtual, Challenge 6
 
-AI Hawa Prahari ("air guardian") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** Its signature feature, the **Khidki** ("window") planner, weighs smog coming in against stale air building up and picks the best hour to air your home. It uses live air data for any place in India, computes every number in code, and uses Gemini to read your routine and explain the plan in English or Hindi.
+AI Hawa Prahari ("air guardian") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** Its signature feature, the **Khidki** ("window") planner, weighs smog coming in against stale air building up and picks the best hour to air your home.
 
-## Who it is for, and the problem it solves
+## Chosen Vertical
 
-| Question (from the brief)                           | How Hawa Prahari answers it                                                                                                                                                     | Code                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Low-emission daily routines** for families        | Per-person day plan (morning, afternoon, evening) with PM2.5 breathed in for each activity and a cleaner hour for flexible ones                                                 | [`shared/dayPlan.ts`](shared/dayPlan.ts)                                                               |
-| **Indoor air quality hacks**                        | Indoor model of PM2.5 and CO2 for your home; picks the best hour to air it, the worst hour to avoid, and the effect of a purifier and of skipping incense, coils or open frying | [`shared/indoor.ts`](shared/indoor.ts), [`shared/windowPlanner.ts`](shared/windowPlanner.ts)           |
-| **Sustainable alternatives** with **direct impact** | Commute swaps with kg CO2 per month; every recommendation says why, with its numbers                                                                                            | [`shared/transport.ts`](shared/transport.ts), [`shared/recommendations.ts`](shared/recommendations.ts) |
-| **Tailored to location**                            | Live data for the chosen place (search, sample, or rounded device location); switching city discards the old data                                                               | [`server/air.ts`](server/air.ts), [`client/src/hooks/useAir.ts`](client/src/hooks/useAir.ts)           |
-| **Tailored to lifestyle**                           | Children, parents, seniors, commuters and students get different breathing rates, precaution levels and advice                                                                  | [`shared/exposure.ts`](shared/exposure.ts), [`shared/precaution.ts`](shared/precaution.ts)             |
+**Challenge 6: Urban Air Quality Assistant.** _"Create a GenAI-powered assistant that helps families and communities navigate severe winter smog and urban air pollution. The application should suggest low-emission daily routines, indoor air quality hacks, and sustainable alternatives tailored to their location and lifestyle, while clearly explaining the direct impact of their choices."_
 
-## Try it in two minutes
+| Brief phrase                     | What the app does                                                                                       | Code                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Families and communities         | Households of up to six people: child, parent, senior, commuter, student                                | [`shared/types.ts`](shared/types.ts)                                                       |
+| Low-emission daily routines      | Morning/afternoon/evening plan per person, with a cleaner hour for activities that can move             | [`shared/dayPlan.ts`](shared/dayPlan.ts)                                                   |
+| Indoor air quality hacks         | Khidki planner: best and worst hour to air the home, purifier effect, cost of incense, coils and frying | [`shared/windowPlanner.ts`](shared/windowPlanner.ts)                                       |
+| Sustainable alternatives         | Commute swaps with kg CO2 per month                                                                     | [`shared/transport.ts`](shared/transport.ts)                                               |
+| Tailored to location             | Live air for any Indian place; Minor/Moderate/Severe alerts on entering a polluted area                 | [`server/air.ts`](server/air.ts), [`shared/areaAlert.ts`](shared/areaAlert.ts)             |
+| Tailored to lifestyle            | Breathing rates by age and effort; stricter precautions with a child or senior at home                  | [`shared/exposure.ts`](shared/exposure.ts), [`shared/precaution.ts`](shared/precaution.ts) |
+| Clearly explaining direct impact | Every recommendation states its numbers and its reason; Gemini rewords it in English or Hindi           | [`shared/recommendations.ts`](shared/recommendations.ts)                                   |
 
-1. Open the app. The **Delhi family** sample (parent, child of 6, grandparent) loads with live air for New Delhi.
-2. Read **What to do today, and why**. Press **Explain with Gemini**, then **हिंदी में समझाएँ**.
-3. In **Your household**, press **Use the example** and **Read with Gemini**. Check the draft, then **Apply**.
-4. In **Khidki planner: when to open the window**, switch on _Mosquito coil at 21:00_ or set a purifier CADR of 300 and tick _Run the purifier while windows are shut_; the best hour and the charts update.
-5. Pick **Mumbai commuter**, **Lucknow senior couple** or **Bengaluru student**: same app, different city, different advice.
-6. Open **How this advice was made** for sources, assumptions and the AI activity log.
+## Approach and Logic
 
-Sample households are inputs only; the air data is always fetched live.
+- **Live data, never AI data.** Air "now" comes from the nearest measuring station (OpenAQ v3, CPCB and other networks, within 25 km); the hourly plan uses the CAMS model forecast (Open-Meteo). Every reading shows its source, station, distance and time, and model values say "model estimate".
+- **Code computes every number.** A pure TypeScript engine turns the air and the household into facts: indicative CPCB index, PM2.5 breathed in per activity (US EPA breathing rates), modelled indoor PM2.5 and CO2, CO2 per commute. Constants and sources: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+- **Gemini reads and explains, under rules.** It turns a Hinglish description of the day into a household draft (applied only after you approve), and rewrites advice in plain English or Hindi. It may refer to numbers only as `{{factId}}` placeholders; any digit it writes itself sends that item back to the built-in wording ([`shared/format.ts`](shared/format.ts)). Details: [docs/GENAI.md](docs/GENAI.md).
+- **Honest about limits.** Indoor values are modelled, the index is indicative, and nothing is medical advice.
 
-## How it works
+## How the Solution Works
 
 ```
 Browser (React)                     Vercel functions                   Providers
-place, household ──GET /api/air──▶ round to ~1 km, cache 10 min ──▶ OpenAQ v3 (measured stations, 25 km)
+place, household ──GET /api/air──▶ round to ~1 km, cache 10 min ──▶ OpenAQ v3 (measured, 25 km)
                                                                   └▶ Open-Meteo (CAMS hourly forecast)
-shared engine (pure TypeScript): index, inhaled mass, indoor PM2.5 + CO2, window plan, commute CO2
-facts + templates ──POST /api/explain──▶ Gemini rewrites wording; numbers only as {{factId}} ──▶ number rule check
-routine text ──POST /api/routine──▶ Gemini → zod-validated draft ──▶ user approves before anything changes
+shared engine: index · inhaled PM2.5 · indoor PM2.5 + CO2 · Khidki window plan · commute CO2 · alerts
+facts + templates ──POST /api/explain──▶ Gemini rewords (numbers as {{factId}}) ──▶ number rule check
+routine text ──POST /api/routine──▶ Gemini → zod-validated draft ──▶ you approve before anything changes
 ```
 
-- **Gemini proposes, code decides.** Gemini never produces an AQI, a concentration or any other number. Its text may refer to numbers only as `{{factId}}` placeholders; any digit it writes itself makes the item fall back to the built-in wording ([`shared/format.ts`](shared/format.ts)).
-- **Works without AI.** With no key or no quota, every recommendation still appears in deterministic wording, and the household can be edited by hand.
-- **Measured vs modelled is always labelled.** Station readings show station, distance and time; CAMS values say "model estimate"; indoor values say "modelled".
+### Try it in two minutes
 
-Details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (formulas and cited constants) · [docs/GENAI.md](docs/GENAI.md) (prompts, schemas, fallbacks) · [docs/EVALUATION.md](docs/EVALUATION.md) (evidence for each judging criterion).
+1. Open the app. The **Delhi family** sample (parent, child of 6, grandparent) loads with live air for New Delhi.
+2. Read **What to do today, and why**; press **Explain with Gemini**, then **हिंदी में समझाएँ**.
+3. In **Your household**, press **Use the example**, then **Read with Gemini**; check the draft and **Apply**.
+4. In **Khidki planner**, switch on _Mosquito coil at 21:00_, or set a purifier CADR of 300 and tick _Run the purifier while windows are shut_.
+5. Pick **Mumbai commuter**, **Lucknow senior couple** or **Bengaluru student**: different city, different advice.
+6. In **Area alerts**, press **Demo: simulate entering New Delhi** (or **Alert me as I move** on a phone).
+7. Open **How this advice was made** for sources, assumptions and the AI activity log.
 
-## Gemini usage
+Sample households are inputs only; the air data is always fetched live.
 
-| Where               | What Gemini does                                                               | Guard                                                                     |
-| ------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| `POST /api/routine` | Reads a family's day in English, Hindi or Hinglish into members and activities | JSON schema output, zod `strictObject`, user approval before applying     |
-| `POST /api/explain` | Rewrites each recommendation in plain English or Hindi, saying why             | Number rule: placeholders only, unknown facts rejected, per-item fallback |
-
-Models: `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then the deterministic template ([`server/gemini.ts`](server/gemini.ts)).
-
-## Quality checks
-
-| Check                                                                                  | Command                 | Result (25 Nov 2026)                        |
-| -------------------------------------------------------------------------------------- | ----------------------- | ------------------------------------------- |
-| Strict TypeScript (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`) | `npm run typecheck`     | 0 errors                                    |
-| ESLint `strictTypeChecked` + complexity 10, 80 lines/function, 250 lines/file          | `npm run lint`          | 0 warnings                                  |
-| Prettier                                                                               | `npm run format:check`  | clean                                       |
-| Unit, property, API, UI and axe tests                                                  | `npm run test:coverage` | 153 tests pass; 99.2% lines, 86.2% branches |
-| Dependency audit                                                                       | `npm audit`             | 0 vulnerabilities                           |
-
-CI runs all of these on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
-
-## Run locally
+### Run locally
 
 ```bash
-nvm use            # Node 22
-npm ci
-cp .env.example .env.local   # add GEMINI_API_KEY and OPENAQ_API_KEY (both optional)
-npx vercel dev     # serves the app and /api routes together
-npm run check      # types, lint, format, tests with coverage
+nvm use && npm ci
+cp .env.example .env.local   # GEMINI_API_KEY and OPENAQ_API_KEY, both optional
+npx vercel dev               # app and /api routes together
+npm run check                # types, lint, format, tests with coverage gates
 ```
 
-Without `OPENAQ_API_KEY` the app uses the labelled CAMS model estimate for "now"; without `GEMINI_API_KEY` it uses the built-in wording.
+## Evidence for each judging criterion
 
-## Limitations
+[CODE_QUALITY.md](CODE_QUALITY.md) · [SECURITY.md](SECURITY.md) · [EFFICIENCY.md](EFFICIENCY.md) · [TESTING.md](TESTING.md) · [ACCESSIBILITY.md](ACCESSIBILITY.md) · [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) · design decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
 
-- The index is **indicative**: CPCB's official AQI needs 24-hour (8-hour for CO and O3) averages and at least three pollutants.
-- The CAMS forecast is about 45 km and 3-hourly at source, so Hawa Prahari recommends whole hours, never minutes.
-- Indoor PM2.5 and CO2 are a single-room model with stated assumptions, not sensor readings.
-- Commute factors come from a Delhi study (TERI 2023) and are used as estimates elsewhere.
-- Not medical advice.
+| Check (28 Nov 2026)                                       | Command                 | Result                                |
+| --------------------------------------------------------- | ----------------------- | ------------------------------------- |
+| Strict TypeScript                                         | `npm run typecheck`     | 0 errors                              |
+| ESLint strict type-checked, complexity and size budgets   | `npm run lint`          | 0 warnings                            |
+| Prettier                                                  | `npm run format:check`  | clean                                 |
+| 161 tests: unit, property, API, prompt injection, UI, axe | `npm run test:coverage` | all pass; 98.9% lines, 85.6% branches |
+| Dependency audit                                          | `npm audit`             | 0 vulnerabilities                     |
+
+## Assumptions Made
+
+- Indicative index: live readings, not CPCB's 24-hour (8-hour for CO and O3) averages.
+- Forecast resolution: CAMS is about 45 km and 3-hourly at source, so advice is given in whole hours.
+- Indoor model: one well-mixed space; defaults 150 m³, 0.35 air changes/h shut and 3/h open, 80% penetration, 0.2/h deposition; all editable ([docs/METHODOLOGY.md](docs/METHODOLOGY.md)).
+- Vehicles: in-vehicle air is taken as outdoor air (no cabin filtration assumed).
+- Commute CO2: TERI 2023 Delhi factors used as estimates for other cities.
+- Precaution levels and alert thresholds are this app's own rules, not CPCB categories or medical thresholds.
+- Area alerts work while the page is open; browsers do not allow reliable background location tracking.
 
 ## Built with
 
-React 19, Vite, TypeScript, zod, Vercel Functions, Google Gemini (`@google/genai`), OpenAQ, Open-Meteo. Code written with Claude Code; design decisions, formulas and sources chosen and checked by the author. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
-
-MIT licence.
+React 19, Vite, TypeScript, zod, Vercel Functions, Google Gemini (`@google/genai`: `gemini-3.5-flash-lite` with `gemini-3.1-flash-lite` fallback), OpenAQ, Open-Meteo. Code written with Claude Code under the author's direction; problem framing, formulas, sources and safety rules chosen and checked by the author. [CONTRIBUTING.md](CONTRIBUTING.md) · MIT licence.
