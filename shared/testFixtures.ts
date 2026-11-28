@@ -32,7 +32,7 @@ export const openaqLocations = {
       id: 2,
       name: 'Far station',
       coordinates: { latitude: 28.75, longitude: 77.3 },
-      provider: { name: 'CPCB' },
+      provider: { name: 'N/A' },
       datetimeLast: { utc: '2026-11-25T06:00:00Z' },
       sensors: [{ id: 20, parameter: { name: 'pm25', units: 'µg/m³' } }],
     },

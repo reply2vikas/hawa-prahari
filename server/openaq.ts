@@ -91,6 +91,11 @@ export async function fetchNearestMeasured(
   return toMeasured(nearest, LatestSchema.parse(latestRaw).results, deps.now());
 }
 
+/** OpenAQ sometimes reports the provider as "N/A"; show the network instead. */
+function providerName(name: string | undefined): string {
+  return name && name !== 'N/A' ? name : 'OpenAQ network';
+}
+
 type Sensors = Map<number, { name: string; units: string }>;
 
 function readingValue(
@@ -123,7 +128,7 @@ function toMeasured(
   if (values.pm25 === undefined || state === 'stale') return null;
   return {
     stationName: nearest.location.name ?? 'Unnamed station',
-    provider: nearest.location.provider?.name ?? 'OpenAQ',
+    provider: providerName(nearest.location.provider?.name),
     distanceKm: nearest.km,
     observedAt,
     freshness: state,

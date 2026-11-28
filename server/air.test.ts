@@ -33,6 +33,7 @@ describe('getAir', () => {
     const air = await getAir(deps(), delhi);
     expect(air.measuredStatus).toBe('ok');
     expect(air.measured?.stationName).toBe('ITO, Delhi - CPCB');
+    expect(air.measured?.provider).toBe('CPCB');
     expect(air.measured?.values.pm25).toBe(245);
     expect(air.measured?.values.co).toBeCloseTo(2.29, 2);
     expect(air.model?.pm25).toHaveLength(48);
@@ -49,6 +50,24 @@ describe('getAir', () => {
     const air = await getAir(deps({ openaqKey: undefined }), delhi);
     expect(air.measuredStatus).toBe('not-configured');
     expect(air.model).not.toBeNull();
+  });
+
+  it('shows the network name when OpenAQ reports the provider as N/A', async () => {
+    const onlyFar = { results: openaqLocations.results.filter((l) => l.id === 2) };
+    const latest = {
+      results: [{ value: 150, sensorsId: 20, datetime: { utc: '2026-11-25T06:00:00Z' } }],
+    };
+    const air = await getAir(
+      deps({
+        fetch: fakeFetch({
+          ...routes,
+          '/v3/locations/2/latest': latest,
+          '/v3/locations?': onlyFar,
+        }),
+      }),
+      delhi,
+    );
+    expect(air.measured?.provider).toBe('OpenAQ network');
   });
 
   it('reports no station nearby when none reported recently', async () => {

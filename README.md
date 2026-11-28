@@ -68,7 +68,7 @@ npm run check                # types, lint, format, tests with coverage gates
 | Strict TypeScript                                         | `npm run typecheck`     | 0 errors                              |
 | ESLint strict type-checked, complexity and size budgets   | `npm run lint`          | 0 warnings                            |
 | Prettier                                                  | `npm run format:check`  | clean                                 |
-| 179 tests: unit, property, API, prompt injection, UI, axe | `npm run test:coverage` | all pass; 98.9% lines, 85.6% branches |
+| 180 tests: unit, property, API, prompt injection, UI, axe | `npm run test:coverage` | all pass; 98.9% lines, 85.6% branches |
 | Dependency audit                                          | `npm audit`             | 0 vulnerabilities                     |
 
 ## Assumptions Made

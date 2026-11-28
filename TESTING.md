@@ -1,6 +1,6 @@
 # Testing
 
-`npm run test:coverage` runs 179 tests in 23 files (Vitest, Testing Library, fast-check, axe-core). CI fails below 90% lines, statements and functions or 80% branches. Result on 28 Nov 2026: **98.9% lines, 97.6% statements, 98.8% functions, 85.6% branches.**
+`npm run test:coverage` runs 180 tests in 23 files (Vitest, Testing Library, fast-check, axe-core). CI fails below 90% lines, statements and functions or 80% branches. Result on 28 Nov 2026: **98.9% lines, 97.6% statements, 98.8% functions, 85.6% branches.**
 
 | Kind              | What it proves                                                                                                                                                                              | Files                                                                                                                                                |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
