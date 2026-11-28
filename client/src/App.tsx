@@ -131,11 +131,11 @@ export function App({ now = Date.now }: { now?: () => number }) {
       </a>
       <header className="site">
         <h1>
-          AI Hawa Prahari <span lang="hi">हवा प्रहरी</span>
+          Hawa Prahari <span lang="hi">हवा प्रहरी</span>
         </h1>
         <p>
-          Your family&apos;s winter-smog planner: when to go out, when to open the window, and what
-          each choice changes.
+          Your family&apos;s air-quality action companion: when to go out, when to open the window,
+          and what each choice changes.
         </p>
       </header>
       <main id="main">

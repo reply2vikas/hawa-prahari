@@ -1,8 +1,8 @@
 {
-  "name": "ai-hawa-prahari",
+  "name": "hawa-prahari",
   "version": "0.1.0",
   "private": true,
-  "description": "AI Hawa Prahari: a household air planner for winter smog in Indian cities. Live air data, code-computed exposure and indoor-air scenarios, Gemini explanations.",
+  "description": "Hawa Prahari: a household air planner for winter smog in Indian cities. Live air data, code-computed exposure and indoor-air scenarios, Gemini explanations.",
   "type": "module",
   "engines": {
     "node": ">=20"

@@ -1,10 +1,10 @@
-# AI Hawa Prahari (हवा प्रहरी): a winter-smog planner for Indian families
+# Hawa Prahari (हवा प्रहरी): your family's air-quality action companion
 
-[![CI](https://github.com/reply2vikas/ai-hawa-prahari/actions/workflows/ci.yml/badge.svg)](https://github.com/reply2vikas/ai-hawa-prahari/actions/workflows/ci.yml)
+[![CI](https://github.com/reply2vikas/hawa-prahari/actions/workflows/ci.yml/badge.svg)](https://github.com/reply2vikas/hawa-prahari/actions/workflows/ci.yml)
 
 **Live app:** _add the Vercel URL here_ · **Demo video:** _add link_ · PromptWars Virtual, Challenge 6
 
-AI Hawa Prahari ("air guardian") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** Its signature feature, the **Khidki** ("window") planner, weighs smog coming in against stale air building up and picks the best hour to air your home.
+Hawa Prahari ("air guardian") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** Its signature feature, the **Khidki** ("window") planner, weighs smog coming in against stale air building up and picks the best hour to air your home.
 
 ## Chosen Vertical
 

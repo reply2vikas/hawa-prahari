@@ -16,7 +16,7 @@ export interface AreaAlertState {
 function notify(level: PrecautionLevel, place: string, index: number): void {
   if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
   new Notification(`${PRECAUTION_LABEL[level]}: ${place}`, {
-    body: `Indicative air index ${index}. Open AI Hawa Prahari for what to do.`,
+    body: `Indicative air index ${index}. Open Hawa Prahari for what to do.`,
     tag: 'hawa-prahari-area',
   });
 }
