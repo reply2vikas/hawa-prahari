@@ -166,7 +166,7 @@ function alternativeRecs(swaps: readonly SwapResult[]): { recs: Recommendation[]
       {
         id: 'alt.commute',
         area: 'alternative',
-        template: `Switch the commute to ${MODES[best.mode].label.toLowerCase()} on most days. That saves about {{swap.saved}} each month, which is less traffic exhaust in your own neighbourhood's winter air.`,
+        template: `Switch the commute to ${MODES[best.mode].label.toLowerCase()} on most days. That saves an estimated {{swap.saved}} in CO2 each month using the published per-passenger factors. This estimate does not calculate local PM2.5 or your personal exposure.`,
         factIds: ['swap.saved'],
       },
     ],
@@ -180,7 +180,7 @@ const PERSONA_NOTES: Record<Persona, string> = {
   senior:
     'Seniors are more sensitive: prefer indoor movement over early-morning walks on smoggy days.',
   commuter:
-    'Daily commuters get two exposure peaks; the commute swap below cuts both exposure and emissions.',
+    'Daily commuters can compare estimated travel CO2 here. Personal PM2.5 exposure is calculated separately from the time and effort in the day plan.',
   student: 'Move outdoor sports to the cleaner afternoon hours in the day plan.',
 };
 

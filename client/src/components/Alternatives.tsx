@@ -85,9 +85,9 @@ export function Alternatives({ commute, swaps, dispatch }: Props) {
       </table>
       <p className="muted small">
         Per-passenger factors from TERI&apos;s 2023 Delhi study, used as an estimate for other
-        cities. Combining errands into one trip cuts the same emissions per kilometre you do not
-        drive. Walking and cycling emit nothing but mean breathing harder outdoors, so time them
-        with the day plan.
+        cities. These figures estimate commute CO2 only; they do not calculate local PM2.5,
+        street-level exhaust, or personal exposure. Walking and cycling have zero tailpipe CO2 in
+        this comparison, but can involve more outdoor exertion, so time them with the day plan.
       </p>
     </section>
   );

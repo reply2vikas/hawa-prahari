@@ -15,6 +15,38 @@ describe('subIndex', () => {
     expect(subIndex('pm25', c)).toMatchObject({ index, category });
   });
 
+  it.each([
+    ['pm25', 31, 51],
+    ['pm25', 61, 101],
+    ['pm25', 91, 201],
+    ['pm25', 121, 301],
+    ['pm25', 251, 401],
+    ['pm10', 51, 51],
+    ['pm10', 101, 101],
+    ['no2', 41, 51],
+    ['o3', 51, 51],
+    ['so2', 41, 51],
+    ['co', 1.1, 51],
+    ['co', 2.1, 101],
+    ['co', 10.1, 201],
+    ['co', 17.1, 301],
+    ['co', 34.1, 401],
+  ] as const)(
+    'maps %s concentration %s to the first index in its CPCB band',
+    (pollutant, c, index) => {
+      expect(subIndex(pollutant, c).index).toBe(index);
+    },
+  );
+
+  it('normalises concentrations to CPCB table precision before band selection', () => {
+    expect(subIndex('pm25', 30.49).index).toBe(50);
+    expect(subIndex('pm25', 30.5).index).toBe(51);
+    expect(subIndex('co', 1.04).index).toBe(50);
+    expect(subIndex('co', 1.05).index).toBe(51);
+    expect(subIndex('co', 2.05).index).toBe(101);
+    expect(subIndex('co', 34.05).index).toBe(401);
+  });
+
   it('caps the index at 500 far above the Severe threshold', () => {
     expect(subIndex('pm25', 5000).index).toBe(500);
     expect(subIndex('co', 100).category).toBe('Severe');

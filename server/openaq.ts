@@ -60,15 +60,20 @@ export function normalise(pollutant: Pollutant, value: number, units: string): n
 const BASE = 'https://api.openaq.org/v3';
 
 /**
- * Nearest measuring station within 25 km (the API maximum) that reported PM2.5 in the last 6 hours.
- * Returns null when there is none; callers then fall back to the labelled model estimate.
+ * Closest eligible station among the first 100 OpenAQ matches within 25 km that reported PM2.5
+ * in the last 6 hours. This is not guaranteed to be the globally nearest station if more than
+ * 100 locations match. Returns null when no usable reading is found; callers then use the
+ * explicitly labelled model estimate.
  */
 export async function fetchNearestMeasured(
   deps: { fetch: FetchFn; apiKey: string; now: () => number },
   at: LatLon,
 ): Promise<MeasuredNow | null> {
   const headers = { 'X-API-Key': deps.apiKey };
-  const query = `coordinates=${at.latitude},${at.longitude}&radius=25000&limit=25&parameters_id=2`;
+  // OpenAQ's locations endpoint defaults to 100 results and only supports order_by=id.
+  // Sort that larger returned set by actual distance locally; it is not a guarantee that the
+  // closest station in the full radius is included when there are more than 100 matches.
+  const query = `coordinates=${at.latitude},${at.longitude}&radius=25000&limit=100&page=1&parameters_id=2`;
   const raw = await fetchJson(deps.fetch, `${BASE}/locations?${query}`, {
     timeoutMs: 6000,
     headers,

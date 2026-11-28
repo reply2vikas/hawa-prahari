@@ -2,7 +2,7 @@ export type Freshness = 'fresh' | 'delayed' | 'stale';
 
 const HOUR_MS = 3_600_000;
 
-/** fresh ≤ 2 h, delayed ≤ 6 h, stale beyond that (never shown as "now"). Future times are stale. */
+/** fresh ≤ 2 h, delayed ≤ 6 h, stale beyond that; up to 5 min of future clock skew is tolerated. */
 export function freshness(observedAt: string, nowMs: number): Freshness {
   const age = nowMs - Date.parse(observedAt);
   if (!Number.isFinite(age) || age < -5 * 60_000) return 'stale';

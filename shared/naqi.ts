@@ -36,19 +36,33 @@ export interface SubIndex {
  * twice the Severe threshold and caps the index at 500 (documented in METHODOLOGY.md).
  */
 export function subIndex(pollutant: Pollutant, concentration: number): SubIndex {
-  const c = Math.max(0, concentration);
-  const b = bandOf(BAND_UPPER[pollutant], c);
+  // CPCB breakpoint tables use whole-number concentration ranges, except CO (0.1 mg/m³).
+  // Normalise to that published precision before selecting a band.
+  const step = pollutant === 'co' ? 0.1 : 1;
+  // Add a scale-aware epsilon before rounding so decimal boundaries such as 2.05 mg/m³
+  // are not rounded down because of binary floating-point representation.
+  const epsilon = Number.EPSILON * Math.max(1, Math.abs(concentration));
+  const c =
+    pollutant === 'co'
+      ? Math.max(0, Math.round((concentration + epsilon) * 10) / 10)
+      : Math.max(0, Math.round(concentration + epsilon));
+  const b = bandOf(BAND_UPPER[pollutant], c, step);
   const fraction = b.highC === b.lowC ? 1 : (c - b.lowC) / (b.highC - b.lowC);
   const index = Math.min(MAX_INDEX, Math.round(b.lowI + fraction * (b.highI - b.lowI)));
   return { pollutant, index, category: NAQI_CATEGORIES[b.band] ?? 'Severe' };
 }
 
-/** Concentration and index range of the band containing c. Severe extends to twice its threshold. */
-function bandOf(uppers: readonly number[], c: number) {
+/**
+ * Concentration and index bounds from the discrete CPCB table. Lower bounds are the first
+ * concentration unit after the preceding row (31 after 30; 1.1 after 1.0 for CO).
+ * Severe is extended to twice the last published concentration threshold by product policy.
+ */
+function bandOf(uppers: readonly number[], c: number, step: number) {
   let band = uppers.findIndex((upper) => c <= upper);
   if (band === -1) band = uppers.length;
-  const lowC = band === 0 ? 0 : (uppers[band - 1] ?? 0);
-  const highC = uppers[band] ?? lowC * 2;
+  const previousUpper = band === 0 ? 0 : (uppers[band - 1] ?? 0);
+  const lowC = band === 0 ? 0 : previousUpper + step;
+  const highC = uppers[band] ?? (uppers[uppers.length - 1] ?? 0) * 2;
   const lowI = band === 0 ? 0 : (INDEX_UPPER[band - 1] ?? 0) + 1;
   const highI = INDEX_UPPER[band] ?? MAX_INDEX;
   return { band, lowC, highC, lowI, highI };

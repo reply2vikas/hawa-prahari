@@ -43,8 +43,9 @@ async function measured(
 }
 
 /**
- * Live air for a place: nearest measured station (OpenAQ) and the CAMS model forecast
- * (Open-Meteo), fetched in parallel. Coordinates are rounded to ~1 km before any call.
+ * Live air for a place: closest eligible station in the first 100 OpenAQ matches, sorted locally,
+ * plus the CAMS model forecast (Open-Meteo), fetched in parallel. Coordinates are rounded to
+ * ~1 km before any call; a globally nearest station is not guaranteed when the radius has >100 matches.
  */
 export async function getAir(deps: AirDeps, raw: LatLon): Promise<AirResponse> {
   const at = { latitude: roundCoord(raw.latitude), longitude: roundCoord(raw.longitude) };

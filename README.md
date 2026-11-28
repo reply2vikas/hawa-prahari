@@ -22,7 +22,7 @@ Hawa Prahari ("air guardian") answers one household question on a smoggy day: **
 
 ## Approach and Logic
 
-- **Live data, never AI data.** Air "now" comes from the nearest measuring station (OpenAQ v3, CPCB and other networks, within 25 km); the hourly plan uses the CAMS model forecast (Open-Meteo). Every reading shows its source, station, distance and time, and model values say "model estimate".
+- **Live data, never AI data.** Air "now" comes from the closest station that reported in the last 6 hours (OpenAQ v3, CPCB and other networks, within 25 km); the hourly plan uses the CAMS model forecast (Open-Meteo). Every reading shows its source, station, distance and time, and model values say "model estimate".
 - **Code computes every number.** A pure TypeScript engine turns the air and the household into facts: indicative CPCB index, PM2.5 breathed in per activity (US EPA breathing rates), modelled indoor PM2.5 and CO2, CO2 per commute. Constants and sources: [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 - **Gemini reads and explains, under rules.** It turns a Hinglish description of the day into a household draft (applied only after you approve), and rewrites advice in plain English or Hindi. It may refer to numbers only as `{{factId}}` placeholders; any digit it writes itself sends that item back to the built-in wording ([`shared/format.ts`](shared/format.ts)). Details: [docs/GENAI.md](docs/GENAI.md).
 - **Honest about limits.** Indoor values are modelled, the index is indicative, and nothing is medical advice.
@@ -68,7 +68,7 @@ npm run check                # types, lint, format, tests with coverage gates
 | Strict TypeScript                                         | `npm run typecheck`     | 0 errors                              |
 | ESLint strict type-checked, complexity and size budgets   | `npm run lint`          | 0 warnings                            |
 | Prettier                                                  | `npm run format:check`  | clean                                 |
-| 161 tests: unit, property, API, prompt injection, UI, axe | `npm run test:coverage` | all pass; 98.9% lines, 85.6% branches |
+| 179 tests: unit, property, API, prompt injection, UI, axe | `npm run test:coverage` | all pass; 98.9% lines, 85.6% branches |
 | Dependency audit                                          | `npm audit`             | 0 vulnerabilities                     |
 
 ## Assumptions Made

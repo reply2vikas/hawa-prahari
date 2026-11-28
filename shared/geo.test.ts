@@ -28,6 +28,8 @@ describe('freshness', () => {
     ['2026-11-25T11:00:00Z', 'fresh'],
     ['2026-11-25T08:00:00Z', 'delayed'],
     ['2026-11-25T01:00:00Z', 'stale'],
+    ['2026-11-25T12:04:00Z', 'fresh'], // up to five minutes of future clock skew is tolerated
+    ['2026-11-25T12:06:00Z', 'stale'],
     ['2026-11-25T14:00:00Z', 'stale'],
     ['not a date', 'stale'],
   ])('%s → %s', (t, expected) => {

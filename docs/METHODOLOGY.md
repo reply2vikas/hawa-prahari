@@ -4,17 +4,17 @@ Every number Hawa Prahari shows is computed by the pure TypeScript modules in [`
 
 ## 1. Live data
 
-| Use                                | Source                                                 | Rules                                                                                                                                                                             |
-| ---------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Air "now"                          | OpenAQ API v3, nearest station reporting PM2.5         | Search radius 25 km (the API maximum). Station must have reported in the last 6 h. Reading ≤ 2 h old = fresh, 2–6 h = delayed (shown as such), > 6 h or in the future = not used. |
-| Hourly forecast and fallback "now" | Open-Meteo Air Quality API (CAMS global model, ~45 km) | Times in IST. Plan day = today until 20:00, then tomorrow. All 24 hours must be present. Always labelled "model estimate".                                                        |
-| Place search                       | Open-Meteo geocoding, country code IN                  | Results outside India's bounding box are dropped.                                                                                                                                 |
+| Use                                | Source                                                 | Rules                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Air "now"                          | OpenAQ API v3, nearest station reporting PM2.5         | Search radius 25 km (the API maximum). The API cannot sort by distance, so the first 100 matches are sorted by distance here; in areas with more than 100 stations the very nearest one may be missed. Station must have reported in the last 6 h. Reading ≤ 2 h old = fresh, 2–6 h = delayed (shown as such), > 6 h or in the future = not used. |
+| Hourly forecast and fallback "now" | Open-Meteo Air Quality API (CAMS global model, ~45 km) | Times in IST. Plan day = today until 20:00, then tomorrow. All 24 hours must be present. Always labelled "model estimate".                                                                                                                                                                                                                        |
+| Place search                       | Open-Meteo geocoding, country code IN                  | Results outside India's bounding box are dropped.                                                                                                                                                                                                                                                                                                 |
 
 Coordinates are rounded to 2 decimals (~1.1 km) before any provider call ([`server/air.ts`](../server/air.ts)). Gas readings in ppm are converted to µg/m³ at 25 °C; CO is expressed in mg/m³ as CPCB uses.
 
 ## 2. Indicative air quality index (CPCB method)
 
-Sub-index by linear interpolation inside the CPCB concentration band ([`shared/naqi.ts`](../shared/naqi.ts)):
+Concentrations are first rounded to the precision of the CPCB table (whole units; CO to 0.1 mg/m³), so each band starts where CPCB starts it (PM2.5 31 → 51). Sub-index by linear interpolation inside the band ([`shared/naqi.ts`](../shared/naqi.ts)):
 
 I = I_lo + (C − B_lo) / (B_hi − B_lo) × (I_hi − I_lo)
 
@@ -30,7 +30,7 @@ Inhalation rates are the mean short-term values of **US EPA Exposure Factors Han
 
 Outdoor and in-vehicle activities use the outdoor forecast (no in-cabin filtration is assumed); home activities use the indoor model. The result is the mass **breathed in**, not the mass deposited in the lungs and not a health risk.
 
-A flexible outdoor activity gets a suggested start hour between 06:00 and 20:00 when moving it saves at least 10% ([`shared/dayPlan.ts`](../shared/dayPlan.ts)).
+A flexible outdoor activity gets a suggested start hour between 06:00 and 20:00 when moving it saves at least 10% ([`shared/dayPlan.ts`](../shared/dayPlan.ts)). The plan covers one calendar day, so an activity running past midnight is counted only up to 24:00.
 
 ## 4. Indoor PM2.5 and CO2
 
