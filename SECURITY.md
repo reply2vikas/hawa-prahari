@@ -19,7 +19,7 @@ Please report security issues privately to hello@vikasksharma.in rather than ope
 | Cross-site use of AI routes                 | Same-origin check on POST routes                                                                                                                                     | [`server/http.ts`](server/http.ts)                                                 |
 | Location privacy                            | Device location rounded to ~1 km in the browser and again on the server; nothing stored server-side                                                                  | [`shared/geo.ts`](shared/geo.ts)                                                   |
 | Information leakage in errors               | Generic error messages; upstream details never returned                                                                                                              | [`server/http.ts`](server/http.ts)                                                 |
-| Vulnerable dependencies                     | Few runtime dependencies, `npm audit` in CI, Dependabot                                                                                                              | [`.github/`](.github)                                                              |
+| Vulnerable dependencies and unsafe code     | Few runtime dependencies, `npm audit` in CI, Dependabot, CodeQL scanning, dependency review on pull requests                                                         | [`.github/`](.github)                                                              |
 
 ## Known limits
 
