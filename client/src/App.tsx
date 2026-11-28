@@ -2,6 +2,7 @@ import { useCallback, useMemo, useReducer, useState } from 'react';
 import { analyse, type Analysis } from '../../shared/analyse.js';
 import { toAirInputs } from './airInputs.js';
 import { AirNow } from './components/AirNow.js';
+import { AreaAlert } from './components/AreaAlert.js';
 import { Alternatives } from './components/Alternatives.js';
 import { DayPlan } from './components/DayPlan.js';
 import { Explanation } from './components/Explanation.js';
@@ -156,6 +157,7 @@ export function App({ now = Date.now }: { now?: () => number }) {
           outdoor={inputs?.pm25Day ?? null}
           add={add}
         />
+        <AreaAlert members={state.household.members} />
         <Governance data={data} facts={analysis?.facts ?? []} audit={audit} />
       </main>
       <footer className="site">
