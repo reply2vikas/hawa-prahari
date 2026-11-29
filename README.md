@@ -2,9 +2,11 @@
 
 [![CI](https://github.com/reply2vikas/hawa-prahari/actions/workflows/ci.yml/badge.svg)](https://github.com/reply2vikas/hawa-prahari/actions/workflows/ci.yml)
 
-**Live app:** [hawa-prahari.vercel.app](https://hawa-prahari.vercel.app) · **Demo video:** _add link_ · PromptWars Virtual, Challenge 6
+**Live app:** [hawa-prahari.vercel.app](https://hawa-prahari.vercel.app) · **Demo video:** [youtu.be/Lh3s4hQN9OE](https://youtu.be/Lh3s4hQN9OE) · PromptWars Virtual, Challenge 6
 
 Hawa Prahari ("air guardian") answers one household question on a smoggy day: **when should we go out, when should we open the window, and what does each choice change for each person?** Its signature feature, the **Khidki** ("window") planner, weighs smog coming in against stale air building up and picks the best hour to air your home.
+
+![Khidki planner: outdoor vs indoor PM2.5 and CO2 over a day, with the best hour to open the window highlighted](docs/img/khidki-planner.jpg)
 
 ## Chosen Vertical
 
